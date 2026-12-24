@@ -26,7 +26,7 @@ make cert-manager
 
 **Install Kueue:**
 
-The controller currently supports Kueue v0.16.x.
+The controller currently supports Kueue v0.19.x.
 If you already have kueue installed, make sure to enable it by adding `pipelineruns.tekton.dev` to the external frameworks.
 Otherwise you can install it with:
 
@@ -42,7 +42,7 @@ make tekton
 **Deploy the Manager to the cluster with the image specified by `IMG`:**
 
 ```sh
-make deploy IMG=quay.io/konflux-ci/tekton-kueue:latest
+make deploy IMG=ghcr.io/tektoncd/tekton-kueue:latest
 ```
 
 ### To Uninstall
@@ -474,18 +474,16 @@ In addition, the tekton-kueue webhook server exposes custom Prometheus metrics f
 
 ## Project Distribution
 
-The project is built by [Konflux]. Images are published to [quay.io/konflux-ci/tekton-queue](quay.io/konflux-ci/tekton-queue)
+Release images are published to [ghcr.io/tektoncd/tekton-kueue](https://github.com/tektoncd/tekton-kueue/pkgs/container/tekton-kueue).
 
 ## Contributing
 
-**NOTE:** Run `make help` for more information on all potential `make` targets.
-
-More information can be found via the [Kubebuilder Documentation](https://book.kubebuilder.io/introduction.html)
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and
+[DEVELOPMENT.md](DEVELOPMENT.md) for local build and test instructions.
 
 
 [Tekton]: <https://tekton.dev/> "Tekton"
 [Kueue]: <https://kueue.sigs.k8s.io/> "Kueue"
-[Konflux]: <https://konflux-ci.dev/> "Konflux"
 [ResourceFlavor]: <https://kueue.sigs.k8s.io/docs/concepts/resource_flavor/> "ResourceFlavor"
 [ClusterQueue]: <https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/> "ClusterQueue"
 [LocalQueue]: <https://kueue.sigs.k8s.io/docs/concepts/local_queue/> "LocalQueue"
